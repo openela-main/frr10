@@ -8,7 +8,7 @@
 
 Name: frr10
 Version: 10.4.3
-Release: 4%{?checkout}%{?dist}.2
+Release: 4%{?checkout}%{?dist}.3
 Summary: Routing daemon
 License: GPLv2+
 URL: http://www.frrouting.org
@@ -86,6 +86,8 @@ Patch0019: 0019-pre-existing-kernel-routes.patch
 Patch0020: 0020-early-route-processing-cleanup.patch
 # https://github.com/FRRouting/frr/pull/22676
 Patch0021: 0021-early-route-wrong-removal.patch
+# https://github.com/FRRouting/frr/pull/24183
+Patch0022: 0022-fix-CVE-2026-119776.patch
 
 %description
 FRRouting is free software that manages TCP/IP based routing protocols. It takes
@@ -294,6 +296,10 @@ make check PYTHON=%{__python3}
 %endif
 
 %changelog
+* Fri Nov 27 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 10.4.3-4.3
+- Unauthorized routing adjacency establishment via missing OSPFv3 address validation (CVE-2026-119776)
+- Resolves: RHEL-301038
+
 * Tue Oct 13 2026 Michal Ruprich <mruprich@redhat.com> - 10.4.3-4.2
 - Resolves: RHEL-281548 - Pre-existing kernel routes are not redistributed
 
